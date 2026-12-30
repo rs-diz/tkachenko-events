@@ -9,6 +9,8 @@ tabs.forEach((button,i)=>button.onclick=()=>{
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  document.querySelectorAll('.service').forEach((panel,j)=>panel.hidden=i!==j);
 });
+const privacy=document.getElementById('privacy');
+document.querySelectorAll('form a[href="#privacy"]').forEach(link=>link.addEventListener('click',()=>{privacy.open=true}));
 let service='';
 document.querySelectorAll('[data-order]').forEach(a=>a.onclick=()=>service=a.dataset.order);
 document.querySelectorAll('form').forEach(form=>form.onsubmit=e=>{
