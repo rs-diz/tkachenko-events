@@ -60,7 +60,7 @@ small{grid-column:1/-1;font-size:12px}
 .steps b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--red);color:#fff;font-weight:400}
 .steps h3{margin:20px 0 15px}
 .steps p{font-size:16px}
-.pricing{background:linear-gradient(#000b,#000b),url(assets/rates.webp) center/cover;color:white;padding:6vw 0}
+.pricing{--lights:url(assets/rates.webp?v=lights);background:linear-gradient(#100b0b91,#100b0b91),var(--lights) center/100% 100% no-repeat #100506;color:white;padding:6vw 0}
 .rates article{border:1px solid #eee;padding:34px 7%;display:flex;flex-direction:column;align-self:start;text-align:center;font-size:16px}
 .rates article:nth-child(2){background:#eee;color:#202020}
 .rates h3{margin-bottom:28px}
@@ -159,7 +159,11 @@ footer .wrap{flex-direction:column;gap:24px}
 }
 .story>.btn{margin-top:48px;min-width:min(285px,100%)}
 .story p+p{margin-top:6px}
-.pricing{background:linear-gradient(0deg,#211f1f,#302b2bde),url(assets/rates.webp) center/cover}
+@media(max-width:900px){
+ .pricing{background:#100506;position:relative;isolation:isolate}
+ .pricing:before,.pricing:after{content:"";position:absolute;inset:0 0 auto;height:min(95vw,45%);z-index:-1;background:var(--lights) center top/100% 150% no-repeat;opacity:.39;mask-image:linear-gradient(black 45%,transparent)}
+ .pricing:after{inset:auto 0 0;background-position:center bottom;mask-image:linear-gradient(transparent,black 55%)}
+}
 .rates article{font-size:14px;line-height:1.4}
 @media(min-width:901px){.benefits{align-items:end}}
 .benefits article{min-height:276px}
