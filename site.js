@@ -34,3 +34,46 @@ viewer.querySelector('.prev').onclick=()=>show(index-1);
 viewer.querySelector('.next').onclick=()=>show(index+1);
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)};
+
+
+if(document.body.classList.contains('home')){
+ const photos='.hero,.pricing,.projects article,.service img,.about picture img,.album button';
+ let activePhoto, resetColor;
+ function colorPhoto(photo){
+  clearTimeout(resetColor);
+  activePhoto?.classList.remove('in-color');
+  activePhoto=photo;
+  photo?.classList.add('in-color');
+ }
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType==='mouse') colorPhoto(e.target.closest(photos));
+ });
+ document.addEventListener('pointerout',e=>{
+  if(e.pointerType==='mouse'&&!e.relatedTarget) colorPhoto(null);
+ });
+ document.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse') colorPhoto(e.target.closest(photos));
+ });
+ document.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='mouse') resetColor=setTimeout(()=>colorPhoto(null),1500);
+ });
+ document.addEventListener('pointercancel',()=>colorPhoto(null));
+ window.addEventListener('pageshow',()=>colorPhoto(null));
+
+ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const reveal=new IntersectionObserver(entries=>{
+   let delay=0;
+   for(const entry of entries){
+    if(!entry.isIntersecting) continue;
+    const item=entry.target;
+    reveal.unobserve(item);
+    if(item.matches('article')){
+     item.style.setProperty('--delay',Math.min(delay,360)+'ms');
+     delay+=120;
+    }
+    item.classList.add('enter');
+   }
+  },{rootMargin:'0px 0px 32px 0px'});
+  document.querySelectorAll('.projects article,.steps,.steps article,.album button').forEach(el=>reveal.observe(el));
+ }
+}
