@@ -1,7 +1,8 @@
 @font-face{font-family:Montserrat;src:url(assets/montserrat-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Montserrat;src:url(assets/montserrat-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-padding-top:24px}
+html:not(:has(body.home)){scroll-behavior:smooth}
 body{margin:0;background:#eee;color:#373636;font:300 clamp(15px,1.4vw,18px)/1.25 Montserrat,Arial,sans-serif;--red:#460E0E}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,input{font:inherit;border:none;background:none;padding:0;border-radius:0}
@@ -13,7 +14,8 @@ h3{font-size:clamp(22px,2vw,28px)}
 p+p{margin-top:1.1em}
 .wrap{width:min(93.75%,1200px);margin-inline:auto}
 section{margin-block:clamp(74px,8vw,106px)}
-.btn{display:inline-grid;place-items:center;background:var(--red);color:white;min-height:55px;text-align:center;padding:12px 20px;font-weight:400;transition:.2s}
+.btn{display:inline-grid;place-items:center;background:var(--red);color:white;min-height:55px;text-align:center;padding:12px 20px;font-weight:400}
+body:not(.home) .btn{transition:.2s}
 .btn:hover,.btn:focus-visible{background:#330A0A}
 .hero{color:white;--hero-photo:linear-gradient(#000b, #000c 34% 76%, #000b),url(assets/hero.webp) center/cover;min-height:min(50vw,730px);text-align:center;padding-bottom:7.5vw}
 header,nav,footer .wrap,.tabs{display:flex;align-items:center;justify-content:space-between}
@@ -73,8 +75,9 @@ li+li{margin-top:12px}
 .benefits img{width:72px;height:72px;object-fit:contain}
 .album{position:relative}
 .album button{position:absolute;display:block;overflow:hidden}
-.album img{height:100%;transition:.4s}
-.album button:hover img{transform:scale(1.035)}
+.album img{height:100%}
+body:not(.home) .album img{transition:.4s}
+body:not(.home) .album button:hover img{transform:scale(1.035)}
 dialog{background:none;border:0;padding:0;max-width:100vw;max-height:100svh;color:white}
 dialog::backdrop{background:#000e}
 dialog img{height:90svh;width:88vw;object-fit:contain}
@@ -196,7 +199,7 @@ footer .logo img{filter:brightness(1.5)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 small a{text-decoration:underline}small{line-height:1.6} @media(max-width:680px){h2 picture img.art{width:auto;max-height:78px}}
-/* Главная: цвет при наведении и прокрутке, независимо от текста и кнопок. */
+/* Главная: цвет после касания фотографии. */
 .home :is(.hero,.pricing){position:relative;isolation:isolate;--mono:1}
 @media(min-width:680.01px){
  .home .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-photo)}
@@ -205,40 +208,10 @@ small a{text-decoration:underline}small{line-height:1.6} @media(max-width:680px)
  .home .pricing:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rates-photo)}
 }
 .home :is(.hero,.pricing):before,.home :is(.hero,.pricing):after{
- pointer-events:none;filter:grayscale(var(--mono));transition:filter .45s ease
+ pointer-events:none;filter:grayscale(var(--mono))
 }
 @media(max-width:680px){
  .home .hero:before{filter:blur(22px) grayscale(var(--mono))}
 }
-.home :is(.hero,.pricing):is(.in-color,.colored){--mono:0}
-.home :is(.projects,.service,.about picture,.album) img{
- filter:grayscale(1);transition:filter .38s ease,transform .45s ease
-}
-.home :is(.projects article,.album button):is(.in-color,.colored) img,
-.home :is(.service,.about picture) img:is(.in-color,.colored),
-.home :is(.projects a,.album button):focus-visible img{filter:grayscale(0)}
-@media(prefers-reduced-motion:no-preference){
- .projects article.enter a>img{animation:unveil .8s cubic-bezier(.2,.7,.25,1) var(--delay) backwards}
- .steps.enter:before{transform-origin:left;animation:trace 1s ease-out backwards}
- .steps article.enter{animation:rise .65s ease-out var(--delay) backwards}
- .steps article.enter b{animation:stamp .6s ease-out var(--delay) backwards}
- .album button.enter img{animation:develop .95s cubic-bezier(.2,.7,.25,1) backwards}
-}
-@keyframes unveil{from{clip-path:inset(0 0 92% 0)}to{clip-path:inset(0)}}
-@keyframes trace{from{transform:scaleX(0)}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes stamp{from{transform:scale(.5)}70%{transform:scale(1.08)}}
-@keyframes develop{from{opacity:.15;transform:scale(1.1)}}
-@media(prefers-reduced-motion:reduce){
- .home :is(.hero,.pricing):before,.home :is(.hero,.pricing):after,
- .home :is(.projects,.service,.about picture,.album) img{transition:none}
- .home .album button:hover img{transform:none}
-}
-@media(max-width:900px) and (prefers-reduced-motion:no-preference){
- .home :is(.projects,.service,.about picture,.album) img{transition:filter .62s ease,transform .45s ease}
- .projects article.enter a>img{animation:unveil 1s ease-out var(--delay) backwards}
- .steps article.enter,.benefits article.enter,.lead h2.enter,.pricing h2.enter,.about picture.enter{
-  animation:rise .85s cubic-bezier(.2,.65,.3,1) var(--delay,0s) backwards
- }
- .album button.enter img{animation:develop 1.1s ease-out backwards}
-}
+.home :is(.hero,.pricing).colored{--mono:0}
+.home :is(.projects a>img,.service img,.about picture img,.album img):not(.colored){filter:grayscale(1)}
