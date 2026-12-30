@@ -103,7 +103,7 @@ footer i{background:white!important;color:var(--red)!important}
 .art{display:block;width:var(--w);max-width:100%;height:auto;object-fit:contain}
 .hero .art,.rates .art{margin:auto}
 @media(max-width:900px){
-nav{display:none}nav.shown{display:flex;position:absolute;inset:0 0 auto;padding:80px 20px 32px;flex-direction:column;gap:18px;background:#191615;z-index:2;font-size:18px}
+nav{display:none}nav.shown{display:flex;position:absolute;inset:0 0 auto;padding:80px 20px 32px;flex-direction:column;gap:18px;background:var(--red);max-height:100svh;overflow-y:auto;z-index:2;font-size:18px}
 .toggle{display:block;z-index:3;width:36px;height:40px;color:white;font-size:26px}
 header .btn{display:none}
 .logo{width:145px}
@@ -122,11 +122,11 @@ header .btn{display:none}
 header{min-height:72px}
 .logo{width:110px}
 .logo img{height:62px}
-.hero{min-height:391px;padding-bottom:52px;background-position:center bottom}
-.hero h1{font-size:28px;max-width:94%}
+.hero{display:flex;flex-direction:column;align-items:center;min-height:100svh;padding-bottom:17px;isolation:isolate;position:relative;overflow:hidden;background:#100c0a}
+.hero h1{width:min(91%,440px);margin:auto auto 0;padding-top:32px}
 .brand{font-size:20px;margin:36px auto 18px}
-.hero p{font-size:13px;margin:18px auto 25px}
-.hero>.btn{font-size:13px;min-height:44px;width:76%}
+.hero p{font-size:clamp(14px,3.9vw,17px);margin:24px auto 0;line-height:1.45}
+.hero>.btn{font-size:13px;width:min(85%,330px);margin:32px auto auto}
 .about,.contacts,.projects,.steps,.lead form,.service:not([hidden]){grid-template-columns:1fr}
 section,.lead,.contacts,.about{margin-block:72px}
 h2{margin-bottom:30px}
@@ -174,11 +174,11 @@ footer summary{border:0;padding:10px 22px 10px 0}
 footer summary:after{font-size:17px;top:9px}
 footer .logo img{filter:brightness(1.5)}
 @media(max-width:680px){
- .hero{background-image:linear-gradient(#000b, #000c 28% 76%, #000b),url(assets/hero-mobile.webp)}
+ .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000b,#000c),url(assets/hero-mobile.webp) center/cover no-repeat;pointer-events:none}
+ .hero:before{filter:blur(22px);transform:scale(1.15)}
+ .hero:after{height:100vw;top:clamp(0px,calc(14svh - 12vw),90px);mask-image:linear-gradient(transparent,#000 20% 74%,transparent)}
+ .hero h1 img.art{width:100%}
  .brand{display:none}
- .hero h1{margin-top:32px;width:min(86%,336px)}
- .hero p{margin:20px auto 26px;line-height:1.45}
- .hero>.btn{width:min(81%,316px);min-height:55px}
  .about{display:block}
  .mobile-intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
  .mobile-intro img:first-child{width:49%}
